@@ -1,0 +1,13 @@
+{
+  "normas_convivencia": {
+    "mascotas": "Según el artículo 12 del manual de convivencia, se permite la tenencia de mascotas siempre que no afecten la tranquilidad de los vecinos.",
+    "ruido": "Está prohibido generar ruidos molestos entre las 10:00 p.m. y las 7:00 a.m."
+  },
+  "reglamento": {
+    "asambleas": "Las asambleas ordinarias se realizan una vez al año, con al menos 15 días de anticipación.",
+    "cuotas": "El pago de cuotas de administración debe realizarse dentro de los primeros 10 días de cada mes."
+  },
+  "seguridad": {
+    "hikvision": "El sistema de cámaras Hikvision permite monitoreo en tiempo real, grabación continua y alertas por movimiento."
+  }
+}

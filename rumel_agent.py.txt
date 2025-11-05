@@ -1,0 +1,30 @@
+# rumel_agent.py
+
+import json
+
+class RumelAgent:
+    def __init__(self, knowledge_base_path):
+        with open(knowledge_base_path, 'r', encoding='utf-8') as f:
+            self.knowledge = json.load(f)
+
+    def classify_user(self, message):
+        if "comité" in message.lower():
+            return "comité"
+        elif "visita" in message.lower() or "vengo a ver" in message.lower():
+            return "visitante"
+        else:
+            return "residente"
+
+    def respond(self, message):
+        message = message.lower()
+        for category in self.knowledge:
+            for key in self.knowledge[category]:
+                if key in message:
+                    return self.knowledge[category][key]
+        return "Permíteme consultar esa información y darte una respuesta precisa."
+
+# Ejemplo de uso
+rumel = RumelAgent("rumel_conocimiento.json")
+user_type = rumel.classify_user("Hola, soy del comité")
+print(f"Tipo de usuario: {user_type}")
+print(rumel.respond("¿Qué dice el reglamento sobre mascotas?"))

@@ -1,0 +1,46 @@
+# rumel_demo.py
+
+import streamlit as st
+from rumel_agent import RumelAgent
+from hikvision_api import HikvisionCamera
+from PIL import Image
+
+# Inicializar agente
+rumel = RumelAgent("rumel_conocimiento.json")
+
+# Configurar interfaz
+st.set_page_config(page_title="Rumel - Asistente Inteligente", layout="centered")
+st.title("👤 Rumel - Asesor de Propiedad Horizontal")
+
+# Imagen de Rumel
+st.image("rumel_portrait.jpg", caption="Tu asistente inteligente", use_column_width=True)
+
+# Entrada de usuario
+user_input = st.text_input("Escribe tu consulta aquí:")
+
+# Clasificación de usuario
+user_type = rumel.classify_user(user_input)
+st.write(f"Tipo de usuario detectado: **{user_type}**")
+
+# Respuesta del agente
+if user_input:
+    response = rumel.respond(user_input)
+    st.success(f"Rumel responde: {response}")
+
+# Simulación de cámara Hikvision
+st.subheader("📷 Validación de ingreso")
+if st.button("Capturar imagen de entrada"):
+    cam = HikvisionCamera("192.168.1.64", "admin", "tu_clave_segura")
+    result = cam.get_snapshot()
+    st.write(result)
+    try:
+        image = Image.open("snapshot.jpg")
+        st.image(image, caption="Imagen capturada", use_column_width=True)
+    except:
+        st.warning("No se pudo mostrar la imagen.")
+
+# Reproducción de video de Rumel (pregrabado con D-ID)
+st.subheader("🎥 Presentación de Rumel")
+video_file = open("rumel_video.mp4", "rb")
+video_bytes = video_file.read()
+st.video(video_bytes)
